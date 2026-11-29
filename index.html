@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nathalie Chang</title>
-<meta name="description" content="Nathalie Chang — computer vision researcher at Carnegie Mellon University working on 3D and 4D reconstruction.">
+<meta name="description" content="Nathalie Chang — computer vision researcher at Carnegie Mellon University working on feed-forward 3D and 4D reconstruction from video.">
 <style>
   :root {
-    --bg: #fdfdfc; --fg: #1d1d1f; --muted: #6b6b70; --rule: #e6e6e3;
-    --accent: #a6192e; --link: #1f4e8c;
+    --bg: #fdfdfc; --fg: #1d1d1f; --body: #333336; --muted: #6b6b70; --rule: #e6e6e3;
+    --accent: #a6192e; --link: #1f4e8c; --chip: #f2f2ef;
   }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #151517; --fg: #ececec; --muted: #9d9da3; --rule: #2c2c30;
-            --accent: #e0606f; --link: #8fb4ea; }
+    :root { --bg: #151517; --fg: #ececec; --body: #cfcfd3; --muted: #9d9da3; --rule: #2c2c30;
+            --accent: #e0606f; --link: #8fb4ea; --chip: #222226; }
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
@@ -20,36 +20,44 @@
     margin: 0; background: var(--bg); color: var(--fg);
     font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   }
-  main { max-width: 760px; margin: 0 auto; padding: 64px 24px 80px; }
+  main { max-width: 780px; margin: 0 auto; padding: 64px 24px 80px; }
   a { color: var(--link); text-decoration: none; }
   a:hover { text-decoration: underline; }
 
-  header { display: flex; gap: 32px; align-items: center; margin-bottom: 48px; }
-  .photo {
-    flex: 0 0 140px; height: 140px; border-radius: 50%; object-fit: cover;
-    background: var(--rule);
-  }
+  header { display: flex; gap: 32px; align-items: center; margin-bottom: 40px; }
+  .photo { flex: 0 0 140px; height: 140px; border-radius: 50%; object-fit: cover; background: var(--rule); }
   h1 { font-size: 2.1rem; margin: 0 0 4px; letter-spacing: -0.01em; }
   .role { color: var(--muted); margin: 0 0 14px; }
   .links { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.95rem; }
 
   h2 {
     font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em;
-    color: var(--accent); margin: 48px 0 16px; padding-bottom: 6px;
+    color: var(--accent); margin: 52px 0 18px; padding-bottom: 6px;
     border-bottom: 1px solid var(--rule);
   }
-  p { margin: 0 0 14px; }
+  p { margin: 0 0 14px; color: var(--body); }
 
-  .item { margin-bottom: 22px; }
+  .item { margin-bottom: 30px; }
   .item-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
   .item-title { font-weight: 600; }
   .item-date { color: var(--muted); font-size: 0.92rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .item-sub { color: var(--muted); font-size: 0.95rem; }
-  .item p { margin: 4px 0 0; }
+  .item p { margin: 8px 0 0; }
+  .gpa { font-size: 0.92rem; color: var(--muted); }
+  .gpa b { color: var(--fg); font-weight: 600; }
 
-  .skills { display: grid; grid-template-columns: 120px 1fr; gap: 6px 16px; }
-  .skills dt { font-weight: 600; }
-  .skills dd { margin: 0; color: var(--muted); }
+  /* Publications: title / authors (self in bold) / venue / links — standard academic format */
+  .pub { margin-bottom: 26px; }
+  .pub-title { font-weight: 600; }
+  .pub-authors { font-size: 0.95rem; }
+  .pub-authors .me { font-weight: 700; }
+  .pub-venue { font-style: italic; color: var(--muted); font-size: 0.95rem; }
+  .pub-links { font-size: 0.9rem; margin-top: 2px; color: var(--muted); }
+  .pub p { margin-top: 8px; }
+
+  .kv { display: grid; grid-template-columns: 120px 1fr; gap: 6px 16px; margin: 0; }
+  .kv dt { font-weight: 600; }
+  .kv dd { margin: 0; color: var(--body); }
 
   footer { margin-top: 64px; color: var(--muted); font-size: 0.85rem; }
 
@@ -57,8 +65,8 @@
     main { padding-top: 40px; }
     header { flex-direction: column; align-items: flex-start; gap: 20px; }
     .photo { flex-basis: auto; width: 112px; height: 112px; }
-    .skills { grid-template-columns: 1fr; }
-    .skills dd { margin-bottom: 8px; }
+    .kv { grid-template-columns: 1fr; }
+    .kv dd { margin-bottom: 8px; }
   }
 </style>
 </head>
@@ -69,12 +77,12 @@
     <!-- <img class="photo" src="photo.jpg" alt="Nathalie Chang"> -->
     <div>
       <h1>Nathalie Chang</h1>
-      <p class="role">M.S. in Computer Vision · Carnegie Mellon University</p>
+      <p class="role">M.S. in Computer Vision · Robotics Institute, Carnegie Mellon University</p>
       <div class="links">
         <a href="mailto:ncc2@andrew.cmu.edu">Email</a>
         <a href="cv.pdf">CV</a>
         <a href="https://github.com/nathalie000">GitHub</a>
-        <!-- <a href="https://www.linkedin.com/in/YOUR-HANDLE">LinkedIn</a> -->
+        <a href="https://www.linkedin.com/in/nathalie-chang">LinkedIn</a>
         <!-- <a href="https://scholar.google.com/citations?user=YOUR-ID">Google Scholar</a> -->
       </div>
     </div>
@@ -83,66 +91,115 @@
   <section>
     <h2>About</h2>
     <p>
-      I am a Master's student in Computer Vision at Carnegie Mellon University's School of Computer Science,
-      working with Prof. <a href="https://kriskitani.github.io/">Kris Kitani</a> and
-      Prof. <a href="https://shubhtuls.github.io/">Shubham Tulsiani</a> at the Robotics Institute.
-      My research focuses on 3D and 4D reconstruction: recovering the geometry, appearance, and motion
-      of objects from images and video.
+      I am a Master's student in Computer Vision at Carnegie Mellon University, advised by
+      Prof. <a href="https://shubhtuls.github.io/">Shubham Tulsiani</a> and
+      Prof. <a href="https://kriskitani.github.io/">Kris Kitani</a> at the Robotics Institute.
+      My research asks how ordinary, unconstrained video can be turned into complete, physically
+      grounded 3D representations of the world: the geometry, appearance, and motion of the objects
+      in it, and eventually the dynamics that govern how they move.
     </p>
     <p>
-      Previously, I was a research assistant at Academia Sinica with Prof. Hong-Yuan Mark Liao,
-      and received my B.S. in Computer Science from National Tsing Hua University, where I worked
-      with Prof. Shang-Hong Lai.
+      My current work focuses on feed-forward 4D reconstruction, recovering temporally consistent
+      geometry, deformation, and camera-space placement of objects from monocular video in a single
+      forward pass. Looking ahead, I am interested in learning articulation and physical properties
+      from passive observation, and in using reconstructed worlds as interactive environments for
+      simulation and embodied decision-making. Previously, I worked on 3D perception with
+      Prof. Hong-Yuan Mark Liao at Academia Sinica and with Prof. Shang-Hong Lai at
+      National Tsing Hua University.
     </p>
   </section>
 
   <section>
-    <h2>Research</h2>
+    <h2>Publications</h2>
+    <div class="pub">
+      <div class="pub-title">Generalizable Feed-Forward 4D Reconstruction In-The-Wild</div>
+      <!-- TODO: confirm the full author list and order with your advisors -->
+      <div class="pub-authors"><span class="me">Nathalie Chang</span>, et al.</div>
+      <div class="pub-venue">Manuscript in preparation, 2026</div>
+      <div class="pub-links">Paper · Project page · Code (coming soon)</div>
+      <p>
+        A generative framework that reconstructs complete 4D objects (geometry, appearance,
+        deformation, and camera-space motion) from casually captured monocular video in a single
+        feed-forward pass, trained with a scalable pseudo-ground-truth pipeline built from in-the-wild video.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Research Experience</h2>
+
     <div class="item">
       <div class="item-head">
         <span class="item-title">Robotics Institute, Carnegie Mellon University</span>
         <span class="item-date">Jan 2026 – Present</span>
       </div>
-      <div class="item-sub">Student Researcher · Advisors: Prof. Kris Kitani, Prof. Shubham Tulsiani</div>
-      <p>A feed-forward video-to-4D model that adapts a pretrained image-to-3D generative backbone with
-         cross-frame attention to reconstruct object geometry, appearance, and motion from monocular videos.</p>
+      <div class="item-sub">Student Researcher · Advisors: Prof. Shubham Tulsiani, Prof. Kris Kitani</div>
+      <p>
+        I study how to recover complete, dynamic 3D representations of objects from ordinary monocular video.
+        Reconstructing an object's geometry, appearance, deformation, and motion from a single video is
+        ill-posed, and existing approaches either rely on costly per-sequence optimization or are limited by
+        scarce synthetic 4D training data.
+        Recent single-image 3D reconstruction models offer strong shape priors, but extending them to video
+        requires temporal consistency and a way to disentangle an object's deformation from its global motion.
+        I formulated the problem as jointly reconstructing an object in a canonical space, predicting how it
+        deforms over time, and estimating its per-frame transformation in camera space.
+        To do this, I adapted a pretrained image-to-3D generative backbone to video with cross-frame attention,
+        so that the model establishes 3D point-level correspondences between frames in a single forward pass.
+        To address the scarcity of dynamic training data, I designed a scalable pipeline that uses
+        optimization-based reconstruction to produce 4D pseudo-ground-truth supervision from in-the-wild videos.
+        I also built the training and evaluation infrastructure used to compare design choices, diagnose
+        failure modes, and guide each iteration of the model.
+        The resulting system handles large deformations, occlusions, and scene clutter, and outperforms prior
+        work on both synthetic and in-the-wild benchmarks.
+        This work is being prepared for publication.
+      </p>
     </div>
+
     <div class="item">
       <div class="item-head">
         <span class="item-title">Multimedia Technology Lab, Academia Sinica</span>
         <span class="item-date">May 2024 – Jul 2025</span>
       </div>
       <div class="item-sub">Research Assistant · Advisor: Prof. Hong-Yuan Mark Liao</div>
-      <p>A self-supervised detection method for 3D cell scans, and a diffusion-based 3D occupancy
-         prediction model with a tunable speed–accuracy trade-off.</p>
+      <p>
+        At Academia Sinica, I worked on 3D perception problems where dense annotation is costly and
+        computational budgets vary.
+        My first project studied object detection in volumetric 3D cell scans, where labeled data is
+        expensive to obtain and cells are small, densely packed, and visually ambiguous.
+        I designed a self-supervised detection method that learns from unlabeled scans, reducing the
+        dependence on manual 3D annotation and reaching 75% detection accuracy.
+        Because small objects are easily lost when high-resolution inputs are downsampled, I also developed a
+        sliding-window inference scheme that improved YOLOv7's small-object detection by 30%.
+        My second project addressed 3D semantic occupancy prediction, which infers the occupancy and
+        semantics of a scene's 3D volume from sensor observations.
+        I proposed a diffusion-based occupancy model whose number of denoising steps exposes a tunable
+        trade-off between inference speed and accuracy.
+        This lets a single trained model adapt to different latency requirements instead of training
+        separate models for each operating point.
+      </p>
     </div>
+
     <div class="item">
       <div class="item-head">
         <span class="item-title">Computer Vision Lab, National Tsing Hua University</span>
         <span class="item-date">Feb 2023 – Jan 2024</span>
       </div>
       <div class="item-sub">Undergraduate Researcher · Advisor: Prof. Shang-Hong Lai</div>
-      <p>A depth-prediction method for compositing animatable NeRF videos with 3D assets into realistic renders.</p>
-    </div>
-  </section>
-
-  <section>
-    <h2>Projects</h2>
-    <div class="item">
-      <div class="item-head">
-        <span class="item-title">Animatable NeRF with 3D Assets</span>
-        <span class="item-date">2023 – 2024</span>
-      </div>
-      <div class="item-sub">Capstone Project, NTHU</div>
-      <p>A system that animates NeRF-based human reconstructions and composites them with 3D assets for realistic rendering.</p>
-    </div>
-    <div class="item">
-      <div class="item-head">
-        <span class="item-title">Lightweight Image Classification</span>
-        <span class="item-date">2023</span>
-      </div>
-      <div class="item-sub">Course Project, NTHU</div>
-      <p>Combined knowledge distillation and pruning to match RegNetX-1.6GF within 0.024 F1-score using 1/109 of its parameters.</p>
+      <p>
+        My undergraduate research studied how neural scene representations can be combined with
+        conventional 3D graphics.
+        Neural radiance fields (NeRFs) can reconstruct and animate photorealistic humans, but they do not
+        natively produce the explicit depth that graphics pipelines need to resolve occlusion against other 3D assets.
+        As a result, naively overlaying NeRF-rendered humans onto 3D scenes yields physically inconsistent
+        composites in which occlusion order is wrong.
+        I designed a depth-prediction method for animatable NeRF renderings, giving each rendered frame a
+        depth map consistent with the surrounding 3D geometry.
+        Using this depth, I merged NeRF renderings and rasterized 3D assets through Z-buffer compositing,
+        so that humans and objects occlude each other correctly.
+        I also implemented action interpolation to produce smooth transitions between animated poses.
+        Together, these components enabled realistic renders of animatable NeRF humans inside 3D scenes,
+        and the work formed my undergraduate capstone project.
+      </p>
     </div>
   </section>
 
@@ -150,37 +207,82 @@
     <h2>Education</h2>
     <div class="item">
       <div class="item-head">
-        <span class="item-title">Carnegie Mellon University</span>
-        <span class="item-date">Expected Dec 2026</span>
+        <span class="item-title">Carnegie Mellon University, Pittsburgh, PA</span>
+        <span class="item-date">Aug 2025 – Dec 2026 (expected)</span>
       </div>
       <div class="item-sub">M.S. in Computer Vision, School of Computer Science</div>
+      <div class="gpa">GPA: <b>4.00 / 4.00</b></div>
+      <div class="gpa">Coursework: Advanced Computer Vision (A+), Geometry-Based Methods in Vision,
+        Physics-Based Rendering, Localization and Mapping, Introduction to Robot Learning</div>
     </div>
     <div class="item">
       <div class="item-head">
-        <span class="item-title">National Tsing Hua University</span>
-        <span class="item-date">Jun 2024</span>
+        <span class="item-title">National Tsing Hua University, Hsinchu, Taiwan</span>
+        <span class="item-date">Sep 2020 – Jun 2024</span>
       </div>
       <div class="item-sub">B.S. in Computer Science</div>
+      <div class="gpa">GPA: <b>3.92 / 4.30</b></div>
     </div>
   </section>
 
   <section>
-    <h2>Experience</h2>
+    <h2>Projects</h2>
     <div class="item">
       <div class="item-head">
-        <span class="item-title">UpbeatTech, New Taipei</span>
+        <span class="item-title">Lightweight Image Classification via Distillation and Pruning</span>
+        <span class="item-date">2023</span>
+      </div>
+      <div class="item-sub">Course Project, National Tsing Hua University</div>
+      <p>
+        This project studied how far a classification network can be compressed before its accuracy degrades.
+        Large backbones such as RegNetX-1.6GF achieve strong accuracy but are too costly for
+        resource-constrained deployment.
+        I combined two complementary compression strategies: knowledge distillation, which transfers the
+        behavior of a large teacher to a compact student, and pruning, which removes redundant parameters.
+        Distillation preserves the teacher's learned decision boundaries, while pruning reduces model size,
+        so combining them targets both accuracy and efficiency.
+        I evaluated the resulting accuracy–size trade-off against the full RegNetX-1.6GF baseline.
+        The final model matched the baseline to within 0.024 F1-score while using only 1/109 of its parameters.
+        This demonstrated that substantial compression is achievable with minimal loss in accuracy.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Industry Experience</h2>
+    <div class="item">
+      <div class="item-head">
+        <span class="item-title">UpbeatTech, New Taipei, Taiwan</span>
         <span class="item-date">Jul – Aug 2023</span>
       </div>
       <div class="item-sub">Software Engineer Intern</div>
-      <p>Trained lightweight speaker-verification models that meet on-device hardware constraints.</p>
+      <p>
+        During this internship, I worked on speaker verification under on-device hardware constraints.
+        Speaker verification determines whether an utterance comes from a claimed speaker, and running it
+        locally on a device avoids sending voice data to a server.
+        On-device deployment, however, places strict limits on model size, memory, and computation.
+        I trained lightweight speaker-verification models designed to fit within these hardware budgets.
+        This required balancing verification accuracy against model footprint and inference cost.
+        The experience highlighted how deployment constraints shape model design, beyond accuracy alone.
+        It also gave me practical experience taking models from training to a real target platform.
+      </p>
     </div>
   </section>
 
   <section>
     <h2>Skills</h2>
-    <dl class="skills">
-      <dt>Languages</dt><dd>Python, C, C++, Verilog, Kotlin, Bash</dd>
+    <dl class="kv">
+      <dt>Programming</dt><dd>Python, C, C++, Verilog, Kotlin, Bash</dd>
       <dt>Frameworks</dt><dd>PyTorch, TensorFlow, scikit-learn, CUDA, OpenCL, MMCV, OpenCV, SciPy, NumPy</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Languages</h2>
+    <dl class="kv">
+      <dt>Mandarin</dt><dd>Fluent</dd>
+      <dt>English</dt><dd>Fluent (TOEFL iBT 107)</dd>
+      <dt>Japanese</dt><dd>Proficient (JLPT N1)</dd>
     </dl>
   </section>
 
